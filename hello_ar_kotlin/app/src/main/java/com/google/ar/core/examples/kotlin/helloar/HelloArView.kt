@@ -1,10 +1,28 @@
+/*
+ * Copyright 2021 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.ar.core.examples.kotlin.helloar
 
 import android.content.res.Resources
 import android.opengl.GLSurfaceView
 import android.view.View
+import android.widget.Button
 import android.widget.ImageButton
 import android.widget.PopupMenu
+import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
@@ -12,10 +30,23 @@ import com.google.ar.core.Config
 import com.google.ar.core.examples.java.common.helpers.SnackbarHelper
 import com.google.ar.core.examples.java.common.helpers.TapHelper
 
-/** Contains UI elements for Hello AR. */
+/** Contains UI elements for Hello AR (personalizado para Taller 01 EPN). */
 class HelloArView(val activity: HelloArActivity) : DefaultLifecycleObserver {
   val root = View.inflate(activity, R.layout.activity_main, null)
   val surfaceView = root.findViewById<GLSurfaceView>(R.id.surfaceview)
+  val hudCounterText = root.findViewById<TextView>(R.id.hud_counter)
+  val scaleButton =
+    root.findViewById<Button>(R.id.btn_cycle_scale).apply {
+      setOnClickListener {
+        val nextScale = activity.renderer.cycleObjectScale()
+        updateHud(activity.renderer.anchorCount, nextScale)
+        Toast.makeText(
+          activity,
+          "Escala del modelo 3D cambiada a ${nextScale}x",
+          Toast.LENGTH_SHORT
+        ).show()
+      }
+    }
   val settingsButton =
     root.findViewById<ImageButton>(R.id.settings_button).apply {
       setOnClickListener { v ->
@@ -47,13 +78,24 @@ class HelloArView(val activity: HelloArActivity) : DefaultLifecycleObserver {
     surfaceView.onPause()
   }
 
+  fun updateHud(anchorCount: Int, scale: Float) {
+    hudCounterText.text = "Objetos 3D anclados: $anchorCount  |  Escala: ${scale}x"
+    scaleButton.text = "Escala ${scale}x"
+  }
+
+  /**
+   * Shows a pop-up dialog on the first tap in HelloARRenderer, determining whether the user wants
+   * to enable depth-based occlusion. The result of this dialog can be retrieved with
+   * DepthSettings.useDepthForOcclusion().
+   */
   fun showOcclusionDialogIfNeeded() {
     val session = session ?: return
     val isDepthSupported = session.isDepthModeSupported(Config.DepthMode.AUTOMATIC)
     if (!activity.depthSettings.shouldShowDepthEnableDialog() || !isDepthSupported) {
-      return
+      return // Don't need to show dialog.
     }
 
+    // Asks the user whether they want to use depth-based occlusion.
     AlertDialog.Builder(activity)
       .setTitle(R.string.options_title_with_depth)
       .setMessage(R.string.depth_use_explanation)
@@ -81,8 +123,11 @@ class HelloArView(val activity: HelloArActivity) : DefaultLifecycleObserver {
       .show()
   }
 
+  /** Shows checkboxes to the user to facilitate toggling of depth-based effects. */
   private fun launchDepthSettingsMenuDialog() {
     val session = session ?: return
+
+    // Shows the dialog to the user.
     val resources: Resources = activity.resources
     val checkboxes =
       booleanArrayOf(
@@ -90,6 +135,7 @@ class HelloArView(val activity: HelloArActivity) : DefaultLifecycleObserver {
         activity.depthSettings.depthColorVisualizationEnabled()
       )
     if (session.isDepthModeSupported(Config.DepthMode.AUTOMATIC)) {
+      // With depth support, the user can select visualization options.
       val stringArray = resources.getStringArray(R.array.depth_options_array)
       AlertDialog.Builder(activity)
         .setTitle(R.string.options_title_with_depth)
@@ -102,9 +148,10 @@ class HelloArView(val activity: HelloArActivity) : DefaultLifecycleObserver {
         }
         .show()
     } else {
+      // Without depth support, no settings are available.
       AlertDialog.Builder(activity)
         .setTitle(R.string.options_title_without_depth)
-        .setPositiveButton(R.string.done) { _, _ -> }
+        .setPositiveButton(R.string.done) { _, _ -> /* No settings to apply. */ }
         .show()
     }
   }

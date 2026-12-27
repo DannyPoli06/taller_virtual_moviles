@@ -111,7 +111,13 @@ class HelloArRenderer(val activity: HelloArActivity) :
 
   private val wrappedAnchors = mutableListOf<WrappedAnchor>()
 
-// Environmental HDR
+  @Volatile var objectScale: Float = 1.0f
+    private set
+
+  @Volatile var anchorCount: Int = 0
+    private set
+
+  // Environmental HDR
   lateinit var dfgTexture: Texture
   lateinit var cubemapFilter: SpecularCubemapFilter
 
@@ -387,6 +393,7 @@ class HelloArRenderer(val activity: HelloArActivity) :
       // Get the current pose of an Anchor in world space. The Anchor pose is updated
       // during calls to session.update() as ARCore refines its estimate of the world.
       anchor.pose.toMatrix(modelMatrix, 0)
+      Matrix.scaleM(modelMatrix, 0, objectScale, objectScale, objectScale)
 
       // Calculate model/view/projection matrices
       Matrix.multiplyMM(modelViewMatrix, 0, viewMatrix, 0, modelMatrix, 0)
@@ -515,8 +522,13 @@ class HelloArRenderer(val activity: HelloArActivity) :
       // space. This anchor is created on the Plane to place the 3D model
       // in the correct position relative both to the world and to the plane.
       wrappedAnchors.add(WrappedAnchor(firstHitResult.createAnchor(), firstHitResult.trackable))
+      anchorCount = wrappedAnchors.size
 
-      activity.runOnUiThread { activity.view.showOcclusionDialogIfNeeded() }
+      // Actualizar contador personalizado en el HUD y diálogo de profundidad.
+      activity.runOnUiThread {
+        activity.view.updateHud(anchorCount, objectScale)
+        activity.view.showOcclusionDialogIfNeeded()
+      }
     }
   }
 
