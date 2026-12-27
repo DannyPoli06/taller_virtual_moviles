@@ -1,0 +1,24 @@
+# Archivos generados por Gradle y Android Studio
+.gradle/
+**/build/
+**/.gradle/
+.idea/
+**/.idea/
+*.iml
+**/*.iml
+local.properties
+**/local.properties
+.cxx/
+**/.cxx/
+captures/
+.navigation/
+output.json
+
+# Ignorar APKs temporales dentro de carpetas de build, pero conservar la carpeta apks/ de entrega
+*.apk
+!apks/*.apk
+
+# Archivos del sistema operativo y grabaciones locales
+.DS_Store
+Thumbs.db
+*.mp4
