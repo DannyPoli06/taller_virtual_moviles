@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string translatable="false" name="app_name">Hello AR Kotlin</string>
-  <string translatable="false" name="depth_use_explanation">Enabling Depth will allow virtual objects to be occluded by real world objects.</string>
-  <string translatable="false" name="button_text_enable_depth">Enable</string>
-  <string translatable="false" name="button_text_disable_depth">Disable</string>
-  <string translatable="false" name="options_title_with_depth">Your device supports Depth</string>
-  <string translatable="false" name="options_title_without_depth">Your device does not support Depth</string>
-  <string translatable="false" name="done">Done</string>
+  <string translatable="false" name="app_name">HelloAR - Daniel Díaz</string>
+  <string translatable="false" name="depth_use_explanation">Al activar Profundidad (Depth) en dispositivos compatibles, los objetos virtuales se integran mejor con el entorno real.</string>
+  <string translatable="false" name="button_text_enable_depth">Activar</string>
+  <string translatable="false" name="button_text_disable_depth">Desactivar</string>
+  <string translatable="false" name="options_title_with_depth">Tu dispositivo admite profundidad</string>
+  <string translatable="false" name="options_title_without_depth">Tu dispositivo no admite profundidad</string>
+  <string translatable="false" name="done">Listo</string>
   <string-array translatable="false" name="depth_options_array">
-    <item>Enable depth</item>
-    <item>Show depth map</item>
+    <item>Activar profundidad</item>
+    <item>Mostrar mapa de profundidad</item>
   </string-array>
-  <string translatable="false" name="options_title_instant_placement">Instant Placement Options</string>
+  <string translatable="false" name="options_title_instant_placement">Opciones de ubicación instantánea</string>
   <string-array translatable="false" name="instant_placement_options_array">
-    <item>Enable instant placement</item>
+    <item>Activar ubicación instantánea</item>
   </string-array>
 
-  <string translatable="false" name="searching_planes">Searching for surfaces...</string>
-  <string translatable="false" name="waiting_taps">Tap on a surface to place an object.</string>
+  <string translatable="false" name="searching_planes">Daniel Díaz (EPN): Mueve la cámara lentamente para detectar una superficie...</string>
+  <string translatable="false" name="waiting_taps">¡Plano detectado! Toca la superficie para anclar un modelo 3D.</string>
 </resources>
