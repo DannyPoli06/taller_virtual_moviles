@@ -47,6 +47,14 @@ class HelloArView(val activity: HelloArActivity) : DefaultLifecycleObserver {
         ).show()
       }
     }
+  val clearButton =
+    root.findViewById<Button>(R.id.btn_clear_anchors).apply {
+      setOnClickListener {
+        activity.renderer.requestClearAnchors()
+        updateHud(0, activity.renderer.objectScale)
+        Toast.makeText(activity, "Escena AR limpiada", Toast.LENGTH_SHORT).show()
+      }
+    }
   val settingsButton =
     root.findViewById<ImageButton>(R.id.settings_button).apply {
       setOnClickListener { v ->

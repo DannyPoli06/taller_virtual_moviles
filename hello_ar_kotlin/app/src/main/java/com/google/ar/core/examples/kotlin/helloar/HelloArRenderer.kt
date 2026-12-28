@@ -117,6 +117,22 @@ class HelloArRenderer(val activity: HelloArActivity) :
   @Volatile var anchorCount: Int = 0
     private set
 
+  @Volatile private var clearAnchorsRequested: Boolean = false
+
+  fun cycleObjectScale(): Float {
+    objectScale =
+      when (objectScale) {
+        1.0f -> 1.5f
+        1.5f -> 2.0f
+        else -> 1.0f
+      }
+    return objectScale
+  }
+
+  fun requestClearAnchors() {
+    clearAnchorsRequested = true
+  }
+
   // Environmental HDR
   lateinit var dfgTexture: Texture
   lateinit var cubemapFilter: SpecularCubemapFilter
@@ -318,7 +334,16 @@ class HelloArRenderer(val activity: HelloArActivity) :
       }
     }
 
-// Handle one tap per frame.
+    // Limpiar anclajes si el usuario presionó el botón Limpiar
+    if (clearAnchorsRequested) {
+      clearAnchorsRequested = false
+      wrappedAnchors.forEach { it.anchor.detach() }
+      wrappedAnchors.clear()
+      anchorCount = 0
+      activity.runOnUiThread { activity.view.updateHud(0, objectScale) }
+    }
+
+    // Handle one tap per frame.
     handleTap(frame, camera)
 
     // Keep the screen unlocked while tracking, but allow it to lock when tracking stops.
