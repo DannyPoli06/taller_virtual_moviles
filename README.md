@@ -1,12 +1,12 @@
 # Taller 01 - Android Nativo y Realidad Aumentada
 
-- **Estudiante:** Daniel Díaz
-- **Universidad:** Escuela Politécnica Nacional (EPN)
-- **Materia:** Desarrollo de Aplicaciones Móviles
+- Daniel Díaz
+
 
 ## Video demostrativo
 
-Enlace al video (máximo 2 minutos): [Ver video demostrativo](PEGAR_AQUI_EL_ENLACE_DE_TU_VIDEO)
+https://github.com/user-attachments/assets/39e04862-b206-47b3-981a-4806124ed628
+
 
 ## Contenido del repositorio
 
@@ -43,7 +43,22 @@ En este repositorio están las dos aplicaciones del taller junto con los APKs ge
 
 ## Capturas de evidencia
 
-*(Espacio reservado para agregar las capturas del taller.)*
+- .Fase 1 — Configuración del entorno
+   <img width="800" height="600" alt="01_sdk_platforms" src="https://github.com/user-attachments/assets/332044b8-d1bd-4d7d-8bcb-8544f77c1ce4" />
+   <img width="800" height="600" alt="02_sdk_tools" src="https://github.com/user-attachments/assets/207dfcae-cf4f-4d0d-acff-03d64f8df17c" />
+   <img width="800" height="600" alt="03_gradle_jdk" src="https://github.com/user-attachments/assets/b66d85fa-41b3-4686-9b6a-378ef451e4a4" />
+   <img width="800" height="600" alt="05_emulador_pixel9a" src="https://github.com/user-attachments/assets/da4cca3c-97bb-40f9-b7a6-4db7e68efca3" />
+  
+-  Fase 2 — Primera aplicación nativa 
+  <img width="300" height="600" alt="07_app_nativa_accion_xiaomi" src="https://github.com/user-attachments/assets/989f4124-f600-4a61-a2eb-9ef4b0635fd5" />
+  <img width="300" height="600" alt="08_app_nativa_segunda_pantalla_xiaomi" src="https://github.com/user-attachments/assets/f2af0124-c6ca-4018-9f2a-dc661b60f6f8" />
+  <img width="300" height="600" alt="09_app_nativa_xiaomi17t" src="https://github.com/user-attachments/assets/6fba9901-a50b-4924-8f83-ddbe7b5bfd3a" />
+
+-  Fase 3 — Realidad aumentada
+<img width="300" height="600" alt="WhatsApp Image 2026-12-27 at 10 25 45 PM (1)" src="https://github.com/user-attachments/assets/3c8002c0-738c-4a2c-a797-ef00dfca0cdd" />
+<img width="300" height="600" alt="WhatsApp Image 2026-12-27 at 10 25 45 PM (2)" src="https://github.com/user-attachments/assets/3b52defd-f098-4ed3-9872-f3129f288cab" />
+<img width="300" height="600" alt="WhatsApp Image 2026-12-27 at 10 25 45 PM" src="https://github.com/user-attachments/assets/c8d340f6-9d4e-4886-bcb2-788609daa46b" />
+
 
 ## Preguntas de reflexión
 
