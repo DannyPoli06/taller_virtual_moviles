@@ -4,8 +4,19 @@
 
 
 ## Video demostrativo
-
+- VIDEO PRIMERA APP
 https://github.com/user-attachments/assets/39e04862-b206-47b3-981a-4806124ed628
+
+- VIDEO SEGUNDA APP (arcore)
+
+- permite tocar la pantalla y colocar un modelo 3D al instante sin esperar primero a que ARCore termine de escanear toda la superficie. Al principio lo ubica a una distancia aproximada y, al mover el celular, corrige solo su posición exacta en el espacio real.
+
+https://github.com/user-attachments/assets/d8375657-385f-462e-85e1-98d8ffda0d8b
+
+
+- hace que los objetos reales (por ejemplo, mi mano o un mueble) tapen al modelo 3D cuando pasan por delante
+  
+https://github.com/user-attachments/assets/f6e86c59-fa24-4f16-8952-36d26181efb5
 
 
 ## Contenido del repositorio
