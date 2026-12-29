@@ -46,6 +46,16 @@ En este repositorio están las dos aplicaciones del taller junto con los APKs ge
 2. Conectar un celular compatible con ARCore.
 3. Darle a **Run**, aceptar el permiso de cámara, mover el teléfono despacio apuntando a una mesa o al piso hasta que salgan los puntos, y tocar la pantalla para poner el modelo 3D.
 
+
+#### Opciones del botón de configuración (ícono de engranaje)
+En la esquina superior derecha de la app de ARCore aparece un botón de engranaje con dos opciones adicionales:
+- **Depth API (Profundidad):** sirve para que la app entienda qué objetos reales están más cerca y cuáles están más lejos de la cámara. Dentro tiene dos casillas:
+  - **Activar profundidad:** hace que los objetos reales (por ejemplo, mi mano o un mueble) tapen al modelo 3D cuando pasan por delante, para que se vea más realista en vez de quedar siempre dibujado encima.
+  - **Mostrar mapa de profundidad:** pinta la cámara con colores (parecido a una cámara térmica) para mostrar qué zonas detecta más cerca y cuáles más lejos.
+- **Instant Placement (Ubicación instantánea):**
+  - **Activar ubicación instantánea:** permite tocar la pantalla y colocar un modelo 3D al instante sin esperar primero a que ARCore termine de escanear toda la superficie. Al principio lo ubica a una distancia aproximada y, al mover el celular, corrige solo su posición exacta en el espacio real.
+
+
 ## Problemas que tuve y cómo los resolví
 
 - **Bloqueo al instalar por USB en Xiaomi:** al principio Android Studio no me dejaba instalar la app en el celular por cable. Lo solucioné entrando a las opciones de desarrollador del teléfono y activando la opción "Instalar vía USB".
